@@ -150,17 +150,13 @@ class GradCAM:
 
 def load_trained_model():
 
-    transfer_checkpoint = (
-        MODELS_DIR / "resnet18_transfer_best.pth"
-    )
-
     finetune_checkpoint = (
         MODELS_DIR / "resnet18_finetune_best.pth"
     )
 
     model = ResNet18FineTune(
-        num_classes=6,
-        checkpoint_path=transfer_checkpoint
+        num_classes=len(CATEGORIES),
+        checkpoint_path=None
     )
 
     checkpoint = torch.load(
@@ -183,7 +179,6 @@ def load_trained_model():
         print("GPU:", torch.cuda.get_device_name(0))
 
     return model
-
 
 # ============================================================
 # IMAGE PREPROCESSING

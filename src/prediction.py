@@ -38,17 +38,13 @@ NUM_CLASSES = len(CATEGORIES)
 
 def load_model():
 
-    transfer_checkpoint = (
-        MODELS_DIR / "resnet18_transfer_best.pth"
-    )
-
     finetune_checkpoint = (
         MODELS_DIR / "resnet18_finetune_best.pth"
     )
 
     model = ResNet18FineTune(
         num_classes=NUM_CLASSES,
-        checkpoint_path=transfer_checkpoint
+        checkpoint_path=None
     )
 
     checkpoint = torch.load(

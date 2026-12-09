@@ -6,5 +6,7 @@ scikit-learn
 opencv-python
 Pillow
 tqdm
+torch
+torchvision
 streamlit
 grad-cam

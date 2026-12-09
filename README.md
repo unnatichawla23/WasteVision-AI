@@ -3,7 +3,7 @@
 
 WasteVision AI is a deep learning-based waste classification system that automatically identifies and categorizes waste images into six classes using computer vision.
 
-The project explores and compares multiple deep learning approaches, including a custom Convolutional Neural Network (CNN), ResNet18 transfer learning, and ResNet18 fine-tuning. It also incorporates Grad-CAM for visual explainability and a Streamlit-based interface for interactive waste classification.
+The project explores and compares three deep learning approaches: a custom Convolutional Neural Network (CNN), ResNet18 transfer learning, and ResNet18 fine-tuning. It also incorporates Grad-CAM for visual explainability and a Streamlit-based interface for interactive waste classification.
 
 ---
 
@@ -11,7 +11,7 @@ The project explores and compares multiple deep learning approaches, including a
 
 Improper waste segregation is a significant environmental challenge. WasteVision AI explores how deep learning and computer vision can assist in automating waste identification and supporting more efficient waste segregation.
 
-The system takes an image as input, processes it using a trained deep learning model, and predicts its waste category along with a confidence score.
+The system accepts an image, processes it using a trained deep learning model, and predicts its waste category along with a confidence score.
 
 ### Key Features
 
@@ -28,7 +28,7 @@ The system takes an image as input, processes it using a trained deep learning m
 
 ## ♻️ Waste Categories
 
-The system classifies waste into the following six categories:
+The system classifies waste into six categories:
 
 | Category | Description |
 |---|---|
@@ -43,20 +43,20 @@ The system classifies waste into the following six categories:
 
 ## 📂 Dataset
 
-The project uses the **TrashNet dataset**, which contains 2,527 images belonging to six waste categories.
+The project uses the **TrashNet dataset**, containing 2,527 images belonging to six waste categories.
 
-Dataset source: Gary Thung's TrashNet repository on GitHub.
+**Dataset source:** [Gary Thung's TrashNet Repository](https://github.com/garythung/trashnet)
 
 ### Dataset Preprocessing
 
 The following preprocessing steps were performed:
 
 1. Dataset inspection and class distribution analysis.
-2. Identification and removal of six images involved in three duplicate groups with conflicting labels.
-3. Retention of 2,521 unique images.
-4. Stratified train-validation-test splitting.
-5. Image resizing and normalization.
-6. Data augmentation to improve training diversity.
+2. Identification of three groups of exact duplicate images with conflicting labels.
+3. Removal of all six images involved in those duplicate groups.
+4. Retention of 2,521 unique images.
+5. Stratified train-validation-test splitting.
+6. Image resizing, normalization, and data augmentation.
 
 ### Dataset Split
 
@@ -69,7 +69,7 @@ The following preprocessing steps were performed:
 
 The dataset was split using stratified sampling with a fixed random seed of 42.
 
-The test set was kept separate from model training and validation and used for final performance evaluation.
+The test set was kept separate from training and validation and used for final performance evaluation.
 
 ---
 
@@ -81,7 +81,7 @@ Three model configurations were implemented and compared.
 
 A convolutional neural network developed and trained from scratch.
 
-Architecture highlights:
+**Architecture highlights:**
 
 - Four convolutional blocks.
 - Batch normalization.
@@ -91,13 +91,13 @@ Architecture highlights:
 - Fully connected classification layers.
 - Dropout regularization.
 
-Total parameters: **423,046**
+**Total parameters:** 423,046
 
 ### 2. ResNet18 Transfer Learning
 
 A pretrained ResNet18 architecture was used as a feature extractor.
 
-Implementation:
+**Implementation:**
 
 - Loaded pretrained ImageNet weights.
 - Froze the pretrained convolutional backbone.
@@ -108,12 +108,12 @@ Implementation:
 
 The transfer learning model was further improved through fine-tuning.
 
-Implementation:
+**Implementation:**
 
 - Initialized using the trained transfer learning checkpoint.
-- Unfroze the final ResNet18 layer (layer4).
+- Unfroze the final ResNet18 block (layer4).
 - Kept earlier backbone layers frozen.
-- Fine-tuned the trainable layers using a lower learning rate.
+- Fine-tuned trainable layers using a lower learning rate.
 
 This approach allowed the model to adapt pretrained image features to the waste classification task.
 
@@ -123,16 +123,17 @@ This approach allowed the model to adapt pretrained image features to the waste 
 
 The following techniques were used during model training:
 
-- Optimizer: Adam
-- Loss Function: Cross-Entropy Loss
-- Batch Size: 16
-- Image Size: 224 × 224
-- Mixed Precision Training (AMP)
-- Early Stopping
-- Learning Rate Selection
-- Training and validation monitoring
+| Configuration | Value |
+|---|---|
+| Optimizer | Adam |
+| Loss Function | Cross-Entropy Loss |
+| Batch Size | 16 |
+| Image Size | 224 × 224 |
+| Mixed Precision | Automatic Mixed Precision (AMP) |
+| Early Stopping | Enabled |
+| Evaluation | Training and validation monitoring |
 
-Data augmentation included:
+### Data Augmentation
 
 - Random resized cropping.
 - Horizontal flipping.
@@ -156,9 +157,7 @@ All three models were evaluated on the held-out test dataset containing 379 imag
 | Recall (Weighted) | 70.18% | 79.68% | **85.49%** |
 | F1-Score (Weighted) | 69.45% | 79.22% | **85.58%** |
 
-### Best Performing Model
-
-**ResNet18 Fine-Tuning**
+### Best Performing Model: ResNet18 Fine-Tuning
 
 - Test Accuracy: **85.49%**
 - Weighted Precision: **85.86%**
@@ -171,7 +170,7 @@ It correctly classified 324 out of 379 test images.
 
 ### Evaluation Visualizations
 
-The project generates the following visualizations:
+The project generates:
 
 - Training and validation loss curves.
 - Training and validation accuracy curves.
@@ -193,13 +192,13 @@ The implementation:
 - Generates a class activation heatmap.
 - Overlays the heatmap on the original image.
 
-This provides a visual interpretation of which image regions influence the model's classification.
-
-The generated visualization includes:
+Each visualization includes:
 
 1. Original image.
 2. Grad-CAM heatmap.
 3. Heatmap overlay.
+
+This provides a visual interpretation of which image regions influence the model's classification.
 
 ---
 
@@ -210,15 +209,11 @@ WasteVision AI includes an interactive Streamlit application for image-based was
 ### Application Features
 
 - Upload waste images.
-- Preview the uploaded image.
+- Preview uploaded images.
 - Classify waste into one of six categories.
 - Display the predicted category.
 - Display the model confidence score.
 - Generate Grad-CAM visualizations.
-
-### Supported Categories
-
-Cardboard, Glass, Metal, Paper, Plastic, and Trash.
 
 ---
 
@@ -245,11 +240,17 @@ Cardboard, Glass, Metal, Paper, Plastic, and Trash.
 ```text
 WasteVision-AI/
 │
+├── app/
+│   └── streamlit_app.py
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
+├── docs/
+├── models/
 ├── notebooks/
+├── results/
 │
 ├── src/
 │   ├── data_preprocessing/
@@ -277,16 +278,13 @@ WasteVision-AI/
 │   │
 │   └── prediction.py
 │
-├── models/
-├── results/
-├── app/
-│   └── streamlit_app.py
-│
-├── docs/
+├── .gitignore
+├── LICENSE
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
+
+**Note:** Dataset files, trained model checkpoints, and generated results are excluded from Git tracking.
 
 ---
 
@@ -306,7 +304,7 @@ cd WasteVision-AI
 python -m venv .venv
 ```
 
-Activate the environment on Windows:
+Activate it on Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -314,27 +312,75 @@ Activate the environment on Windows:
 
 ### 3. Install Dependencies
 
-```bash
-pip install --upgrade pip
+Upgrade pip:
 
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the project dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-For GPU acceleration, install a PyTorch and TorchVision build compatible with your CUDA environment using the official PyTorch installation selector.
+**GPU support:** If you want CUDA acceleration, install a compatible PyTorch and TorchVision build using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/). Perform this installation after installing the requirements so the selected PyTorch build is retained.
 
-### 4. Prepare the Dataset
+Verify CUDA availability:
 
-Download the TrashNet dataset and place the extracted dataset directory inside:
-
-```text
-data/raw/dataset-resized/
+```bash
+python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 ```
 
-Generate the processed dataset splits using the preprocessing scripts.
+### 4. Download the Dataset
 
-### 5. Run the Streamlit Application
+Download the TrashNet dataset from:
 
-After preparing the dataset and placing the trained model checkpoints in the `models/` directory, run:
+https://github.com/garythung/trashnet
+
+Extract the dataset so that the directory structure is:
+
+```text
+data/
+└── raw/
+    └── dataset-resized/
+        ├── cardboard/
+        ├── glass/
+        ├── metal/
+        ├── paper/
+        ├── plastic/
+        └── trash/
+```
+
+### 5. Generate Dataset Splits
+
+Run:
+
+```bash
+python src/data_preprocessing/split_dataset.py
+```
+
+This performs duplicate detection and generates stratified training, validation, and testing CSV manifests under `data/processed/`.
+
+### 6. Download Trained Model Checkpoints
+
+The trained checkpoints are available in the official GitHub release:
+
+**[Download WasteVision AI v1.0.0](https://github.com/unnatichawla23/WasteVision-AI/releases/tag/v1.0.0)**
+
+Download the required `.pth` files and place them inside the project's `models/` directory.
+
+Available checkpoints:
+
+| Checkpoint | Purpose |
+|---|---|
+| `custom_cnn_best.pth` | Custom CNN evaluation |
+| `resnet18_transfer_best.pth` | ResNet18 transfer learning evaluation |
+| `resnet18_finetune_best.pth` | Fine-tuned model, prediction, and Grad-CAM |
+
+**Important:** The Streamlit application and Grad-CAM require `resnet18_finetune_best.pth`. To evaluate and compare all three models, download all three checkpoints.
+
+### 7. Run the Streamlit Application
 
 ```bash
 streamlit run app/streamlit_app.py
@@ -344,19 +390,24 @@ The application will open in your browser.
 
 ---
 
-## 📈 Results and Observations
+## 🔬 Reproducing Experiments
 
-The experiments demonstrate the benefits of transfer learning for waste image classification.
+After installing dependencies, preparing the dataset, and downloading the checkpoints, the following scripts can be used.
 
-Key observations:
+| Task | Command |
+|---|---|
+| Inspect dataset | `python src/data_preprocessing/inspect_dataset.py` |
+| Generate dataset splits | `python src/data_preprocessing/split_dataset.py` |
+| Train Custom CNN | `python src/training/train_custom_cnn.py` |
+| Train ResNet18 Transfer Learning | `python src/training/train_resnet18_transfer.py` |
+| Train ResNet18 Fine-Tuning | `python src/training/train_resnet18_finetune.py` |
+| Evaluate all models | `python src/evaluation/evaluate_models.py` |
+| Plot training history | `python src/evaluation/plot_training_history.py` |
+| Plot model comparison | `python src/evaluation/plot_model_comparison.py` |
+| Generate Grad-CAM | `python src/explainability/gradcam.py` |
+| Run prediction | `python src/prediction.py` |
 
-- The custom CNN provides a baseline for comparison.
-- ResNet18 transfer learning improves classification performance.
-- Fine-tuning the final ResNet18 block further improves test accuracy.
-- Grad-CAM provides visual insight into model predictions.
-- The Streamlit application successfully performs predictions across all six waste categories.
-
-The final fine-tuned model achieved **85.49% test accuracy**.
+Training scripts generate checkpoints and training histories locally. Evaluation and visualization scripts generate their corresponding output files in `results/`.
 
 ---
 
@@ -367,6 +418,7 @@ The final fine-tuned model achieved **85.49% test accuracy**.
 - Performance may vary with real-world images, lighting, backgrounds, and object conditions.
 - The model is trained on TrashNet and may not generalize equally well to every waste environment.
 - Grad-CAM visualizations indicate influential image regions but do not guarantee that the model uses meaningful object features.
+- Model confidence scores should not be interpreted as guaranteed prediction correctness.
 
 ---
 
@@ -387,7 +439,15 @@ The final fine-tuned model achieved **85.49% test accuracy**.
 
 B.Tech Computer Science and Engineering
 
-GitHub: unnatichawla23
+[GitHub Profile](https://github.com/unnatichawla23)
+
+---
+
+## 📦 Release
+
+**Current Version:** v1.0.0
+
+[View Release and Download Model Checkpoints](https://github.com/unnatichawla23/WasteVision-AI/releases/tag/v1.0.0)
 
 ---
 
